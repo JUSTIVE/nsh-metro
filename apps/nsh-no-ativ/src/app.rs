@@ -266,7 +266,7 @@ impl App {
     }
 
     pub fn copy(&self, text: String) {
-        set_clipboard(text.clone());
+        drop(set_clipboard(text.clone()));
         self.toast("copied", Icon::Check, "copied", text);
     }
 

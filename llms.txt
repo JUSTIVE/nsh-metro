@@ -1,8 +1,8 @@
 # nsh-metro
 
-> The Windows Phone "Metro" design system for Native Shell (nsh-core 0.6.1, https://nsh.dev): a Rust crate for native macOS apps (AppKit, Core Animation) with live tiles, tile grids, pivots, panoramas, turnstile page navigation, app bar, settings flyout, message box, context menu, Metro controls and an accent/dark-light theme. Rust 1.97+, macOS 14+.
+> The Windows Phone "Metro" design system for Native Shell (nsh-core 0.8.0, https://nsh.dev): a Rust crate for native macOS apps (AppKit, Core Animation) with live tiles, tile grids, pivots, panoramas, turnstile page navigation, app bar, settings flyout, message box, context menu, Metro controls and an accent/dark-light theme. Rust 1.97+, macOS 14+.
 
-Add `nsh-metro = { git = "https://github.com/JUSTIVE/nsh-metro" }` next to `nsh-core = "0.6.1"` and `nsh-platform-macos = { version = "0.6.1", default-features = false, features = ["svg"] }`. Then `use nsh_core::prelude::*; use nsh_metro::prelude::*; use nsh_metro::text;`.
+Add `nsh-metro = { git = "https://github.com/JUSTIVE/nsh-metro" }` next to `nsh-core = "0.8.0"` and `nsh-platform-macos = { version = "0.8.0", default-features = false, features = ["svg"] }`. Then `use nsh_core::prelude::*; use nsh_metro::prelude::*; use nsh_metro::text;`.
 
 ## Docs
 

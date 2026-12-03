@@ -11,8 +11,8 @@ repository = "https://github.com/JUSTIVE/nsh-metro"
 
 [workspace.dependencies]
 # Longbridge's Native Shell (https://nsh.dev): native AppKit views on macOS.
-nsh-core = "0.6.1"
-nsh-platform-macos = { version = "0.6.1", default-features = false, features = ["svg"] }
+nsh-core = "0.8.0"
+nsh-platform-macos = { version = "0.8.0", default-features = false, features = ["svg"] }
 nsh-metro = { path = "crates/nsh-metro" }
 
 [workspace.lints.rust]

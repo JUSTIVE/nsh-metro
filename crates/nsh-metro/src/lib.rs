@@ -23,7 +23,7 @@ pub use nav::page_host;
 pub use theme::{Accent, Mode, Palette, Theme, palette, u};
 
 /// Everything an app usually needs in scope, made to be glob-imported next
-/// to `nsh_core::prelude::*` without a clash. It leaves out [`text`], whose
+/// to `nsh_core::prelude::*` without a clash. It leaves out [`text()`], whose
 /// name nsh-core's prelude already has: import it by name
 /// (`use nsh_metro::text;`), which takes precedence over both globs.
 pub mod prelude {

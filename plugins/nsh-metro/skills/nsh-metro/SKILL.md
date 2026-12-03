@@ -1,6 +1,6 @@
 ---
 name: nsh-metro
-description: Build native macOS apps in Rust in the Windows Phone "Metro" design language with the nsh-metro crate on Native Shell (nsh, nsh-core 0.6.1). Use when creating or changing an app that depends on nsh-metro or asks for a Metro / Windows Phone / live-tile / pivot / panorama / turnstile UI on nsh, and when porting a gpui-metro app to nsh.
+description: Build native macOS apps in Rust in the Windows Phone "Metro" design language with the nsh-metro crate on Native Shell (nsh, nsh-core 0.8.0). Use when creating or changing an app that depends on nsh-metro or asks for a Metro / Windows Phone / live-tile / pivot / panorama / turnstile UI on nsh, and when porting a gpui-metro app to nsh.
 ---
 
 # nsh-metro
@@ -20,8 +20,8 @@ Look things up in this order:
 
 ```toml
 [dependencies]
-nsh-core = "0.6.1"
-nsh-platform-macos = { version = "0.6.1", default-features = false, features = ["svg"] }
+nsh-core = "0.8.0"
+nsh-platform-macos = { version = "0.8.0", default-features = false, features = ["svg"] }
 nsh-metro = { git = "https://github.com/JUSTIVE/nsh-metro" }
 ```
 

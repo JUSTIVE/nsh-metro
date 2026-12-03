@@ -4,7 +4,7 @@ This is the guide for coding agents working **in** this repository. If you are b
 
 ## What this is
 
-nsh-metro is the Windows Phone "Metro" design system for [Native Shell](https://nsh.dev). It targets nsh-core 0.6.1 on the macOS AppKit backend, Rust 1.97+ and macOS 14+. It is a port of [gpui-metro](https://github.com/JUSTIVE/gpui-metro); [`crates/nsh-metro/MIGRATION.md`](crates/nsh-metro/MIGRATION.md) explains how it was moved.
+nsh-metro is the Windows Phone "Metro" design system for [Native Shell](https://nsh.dev). It targets nsh-core 0.8.0 on the macOS AppKit backend, Rust 1.97+ and macOS 14+. It is a port of [gpui-metro](https://github.com/JUSTIVE/gpui-metro); [`crates/nsh-metro/MIGRATION.md`](crates/nsh-metro/MIGRATION.md) explains how it was moved.
 
 ## Index
 
