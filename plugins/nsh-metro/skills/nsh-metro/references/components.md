@@ -77,7 +77,7 @@ the map.
 | builder | |
 |---|---|
 | `page_host(R<(K, Direction)>, hinge, \|k\| el)` | shows the page for `k`; a change turnstiles the old page out (`Direction::Forward` / `Backward`) and the new one in. `K: Clone + PartialEq`. |
-| `pivot(headers, R<usize>)` | `.title(app)`, `.child(\|\| pane)` per header (or `.panes([..])`), `.on_select(\|i\|)`. Panes slide and their lines trail; headers glide. Swipe works when `on_select` is set. |
+| `pivot(headers, R<usize>)` | `.title(app)`, `.child(\|\| pane)` per header (or `.panes([..])`), `.on_select(\|i\|)`, `.header_size(R<f32>)` (smaller in a narrow column). Panes slide and their lines trail; headers glide. Swipe works when `on_select` is set. |
 | `panorama(title, R<usize>)` | fills its parent (give it a sized parent, e.g. `view().flex_1().min_h(u(0.))`); `.section(header, \|\| el)` (each section is a column, its content clipped to the height; put long content in a `scroll()`), `.section_width(px)`, `.on_select(\|i\|)`. Parallax title; wraps round with 3+ sections. |
 | `app_bar()` | place it last in a full-height column (it sits at the bottom, expanding upward over the page); `.button(Icon, label, f)` (max 4), `.disabled_button(..)`, `.menu_item(label, f)`, `.mode(R<AppBarMode::{Default, Minimized}>)`, `.opacity(f32)`; "…" expands labels and the menu |
 | `system_tray(R<time>)` | `.battery(R<f32>)`, `.opaque()` |

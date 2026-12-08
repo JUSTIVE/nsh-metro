@@ -36,6 +36,7 @@ pub struct Pivot {
     content: Option<PaneBuilder>,
     panes: Vec<PaneBuilder>,
     on_select: Option<SelectHandler>,
+    header_size: Reactive<f32>,
 }
 
 /// `pivot(["all", "unread"], move || tab.get())`
@@ -47,6 +48,7 @@ pub fn pivot<S: Into<SharedString>>(headers: impl IntoIterator<Item = S>, select
         content: None,
         panes: Vec::new(),
         on_select: None,
+        header_size: HEADER_SIZE.into_reactive(),
     }
 }
 
@@ -64,6 +66,13 @@ impl Pivot {
     /// A builder per header.
     pub fn panes<E: IntoElement, F: Fn() -> E + 'static>(mut self, panes: impl IntoIterator<Item = F>) -> Self {
         self.panes = panes.into_iter().map(|f| Rc::new(move || f().into_element()) as PaneBuilder).collect();
+        self
+    }
+    /// The headers' text size (default [`size::HUGE`] × 0.86, the phone's).
+    /// A pivot in a narrow column, such as a sidebar, wants it smaller, or
+    /// one long header leaves no room for the next.
+    pub fn header_size(mut self, size: impl IntoReactive<f32>) -> Self {
+        self.header_size = size.into_reactive();
         self
     }
     /// Tapping a header or swiping sideways asks for that pane.
@@ -190,10 +199,12 @@ impl IntoElement for Pivot {
         }
 
         let on_select = self.on_select.clone();
+        let header_size = self.header_size;
         let header_row = {
             let (labels, widths) = (labels.clone(), widths.clone());
             move || {
                 let sel = shown.get();
+                let header_size = header_size.get();
                 view()
                     .flex_row()
                     .gap(u(HEADER_GAP))
@@ -208,7 +219,7 @@ impl IntoElement for Pivot {
                             .child(
                                 label(labels[ix].clone())
                                     .font_family(FONT_FAMILY)
-                                    .text_size(u(HEADER_SIZE))
+                                    .text_size(u(header_size))
                                     .font_weight(LIGHT)
                                     .number_of_lines(1u32)
                                     .text_color(move || if is_sel { palette().foreground } else { palette().subtle }),
