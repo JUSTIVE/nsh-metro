@@ -18,7 +18,7 @@ the map.
 |---|---|
 | `palette()` | the current `Palette` (tracked): `background foreground subtle disabled chrome border input input_focused input_ink scrim accent accent_ink`. Read it inside closures. |
 | `Theme::set_mode(Mode::Dark \| Mode::Light)` | re-skins everything bound to `palette()` |
-| `Theme::set_accent(Accent::Cobalt)` | `Accent` is `Copy`; `.name()` is its lower-case name. 20 accents: Lime Green Emerald Teal Cyan Cobalt Indigo Violet Pink Magenta Crimson Red Orange Amber Yellow Brown Olive Steel Mauve Taupe; `Accent::ALL`, `.color()`, `.name()` |
+| `Theme::set_accent(Accent::Cobalt)` | `Accent` is `Copy`; `.name()` is its lower-case name. 20 accents: Lime Green Emerald Teal Cyan Cobalt Indigo Violet Pink Magenta Crimson Red Orange Amber Yellow Brown Olive Steel Mauve Taupe; `Accent::ALL`, `.color()`, `.name()`. `Accent::System` (not in `ALL`) is the accent chosen in macOS's settings, followed live, Cobalt where there is none; `.shade(dark)` gives it for a ground |
 | `Theme::set_reduced_motion(bool)` | components built afterwards skip entrance motion |
 | `Theme::get()` | the theme now (tracked) |
 | `set_font_family("Segoe UI")` | call before building; default Helvetica Neue |

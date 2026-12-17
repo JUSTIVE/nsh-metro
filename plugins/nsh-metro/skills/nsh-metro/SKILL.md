@@ -50,7 +50,7 @@ use nsh_platform_macos as platform;
 3. **Options that can change take `impl IntoReactive<T>`.** You can pass a plain value, a `Signal`/`ReadSignal`, or a `move ||` closure. Examples: `toggle_switch(on)`, `.disabled(airplane)`, `.count(unread)`, `.color(move || …)`. Don't rebuild a control to change one of these options.
 4. **The root returns content, not `window()`.** The window's title and size come from `platform::AppOptions { title, size, .. }`. Returning `window()` opens a second window.
 5. **Colours come from the theme.**
-   - Always read them through `palette()` inside a closure: `palette().foreground / .background / .accent / .subtle / .chrome / .disabled …`. Then `Theme::set_mode(Mode::Light)` and `Theme::set_accent(Accent::Teal)` re-skin the whole app live.
+   - Always read them through `palette()` inside a closure: `palette().foreground / .background / .accent / .subtle / .chrome / .disabled …`. Then `Theme::set_mode(Mode::Light)` and `Theme::set_accent(Accent::Teal)` re-skin the whole app live; `Accent::System` follows the accent chosen in macOS's settings.
    - Use `Accent::X.color()` for a fixed tile colour.
    - Use `u(px)` for every length.
 

@@ -80,6 +80,11 @@ pub enum Accent {
     Mauve,
     /// Taupe, `#87794E`.
     Taupe,
+    /// The accent the user chose in the system's settings (macOS: System
+    /// Settings → Appearance), followed live as they change it, in the
+    /// shade for the ground. [`Accent::Cobalt`] where the system has none.
+    /// Not one of the phone's twenty, so not in [`Accent::ALL`].
+    System,
 }
 
 impl Accent {
@@ -107,9 +112,15 @@ impl Accent {
         Accent::Taupe,
     ];
 
-    /// The accent as `0xRRGGBB`.
+    /// The accent as `0xRRGGBB` ([`Accent::System`]: the system's now, in
+    /// the shade for the system's appearance).
     pub fn hex(self) -> u32 {
         match self {
+            Accent::System => {
+                let c: Rgba = self.color().into();
+                let byte = |v: f32| (v.clamp(0., 1.) * 255.).round() as u32;
+                (byte(c.r) << 16) | (byte(c.g) << 8) | byte(c.b)
+            }
             Accent::Lime => 0xA4C400,
             Accent::Green => 0x60A917,
             Accent::Emerald => 0x008A00,
@@ -133,8 +144,24 @@ impl Accent {
         }
     }
 
-    /// The accent as a colour.
+    /// The accent as a colour ([`Accent::System`]: in the shade for the
+    /// system's appearance; tracked, so a binding follows the system).
     pub fn color(self) -> Hsla {
+        // Only the system's needs the running app: the twenty are constants
+        // and stay readable outside it (tests, tables).
+        if self == Accent::System {
+            return self.shade(dark());
+        }
+        rgb(self.hex()).into()
+    }
+
+    /// The accent in the shade for a dark (`true`) or light ground. Only
+    /// [`Accent::System`] has two; the phone's twenty are one colour.
+    pub fn shade(self, dark: bool) -> Hsla {
+        if self == Accent::System {
+            return accent_color()
+                .map_or_else(|| Accent::Cobalt.color(), |c| if dark { c.dark } else { c.light });
+        }
         rgb(self.hex()).into()
     }
 
@@ -161,6 +188,7 @@ impl Accent {
             Accent::Steel => "steel",
             Accent::Mauve => "mauve",
             Accent::Taupe => "taupe",
+            Accent::System => "system",
         }
     }
 
@@ -210,7 +238,7 @@ fn alpha(hex: u32, a: f32) -> Hsla {
 impl Palette {
     /// The tokens for `mode` with `accent`.
     pub fn resolve(mode: Mode, accent: Accent) -> Self {
-        let (accent, accent_ink) = (accent.color(), accent.ink());
+        let (accent, accent_ink) = (accent.shade(mode == Mode::Dark), accent.ink());
         match mode {
             Mode::Dark => Palette {
                 background: rgb(0x000000).into(),
@@ -376,6 +404,21 @@ mod tests {
         names.sort_unstable();
         names.dedup();
         assert_eq!(names.len(), 20);
+    }
+
+    #[test]
+    fn the_system_accent_is_named_but_not_one_of_the_twenty() {
+        assert_eq!(Accent::System.name(), "system");
+        assert!(!Accent::ALL.contains(&Accent::System));
+        assert!(Accent::ALL.iter().all(|a| a.name() != "system"));
+    }
+
+    #[test]
+    fn the_twenty_have_one_shade_for_both_grounds() {
+        for a in Accent::ALL {
+            assert_eq!(a.shade(true), a.shade(false));
+            assert_eq!(a.shade(true), a.color());
+        }
     }
 
     #[test]
