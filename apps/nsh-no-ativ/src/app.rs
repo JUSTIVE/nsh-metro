@@ -344,7 +344,7 @@ fn toast_host(app: App) -> AnyElement {
     let toast = app.toast;
     let kind = computed(move || toast.with(|t| t.as_ref().map(|t| t.kind)));
     let ink = move || palette().accent_ink;
-    let field = move |f: fn(&ActiveToast) -> String| move || toast.with(|t| t.as_ref().map_or_default(f));
+    let field = move |f: fn(&ActiveToast) -> String| move || toast.with(|t| t.as_ref().map_or_else(Default::default, f));
     dynamic(move || {
         if kind.get().is_none() {
             return view().into_element();

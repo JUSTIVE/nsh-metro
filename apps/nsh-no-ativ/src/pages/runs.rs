@@ -34,7 +34,7 @@ pub fn phase_color(phase: RunPhase) -> Hsla {
 
 /// A run as a list row, for any page that lists runs.
 pub fn run_item(app: App, run: &Run, store: &Store) -> ListItem {
-    let strain = store.strain(&run.strain_id).map_or_default(|s| format!("{} {}", s.code, s.name));
+    let strain = store.strain(&run.strain_id).map_or_else(Default::default, |s| format!("{} {}", s.code, s.name));
     let initial = run.phase.as_str()[..1].to_string();
     let id = run.id.clone();
     list_item(run.code.clone())
@@ -110,7 +110,7 @@ pub fn detail(app: App, id: &str) -> PageView {
         let id = run.id.clone();
         move |f: fn(&Run) -> String| {
             let id = id.clone();
-            move || app.live(|s| s.run(&id).map_or_default(f))
+            move || app.live(|s| s.run(&id).map_or_else(Default::default, f))
         }
     };
     let phase = {
